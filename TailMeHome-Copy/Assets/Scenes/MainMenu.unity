@@ -551,7 +551,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 36624257}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 959513451}
+        m_TargetAssemblyTypeName: TutorialManager, Assembly-CSharp
+        m_MethodName: openTutorialPanel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &36624257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3332,9 +3344,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 846905004}
-        m_TargetAssemblyTypeName: HomepageDOTween, Assembly-CSharp
-        m_MethodName: NextCreditPage
+      - m_Target: {fileID: 959513451}
+        m_TargetAssemblyTypeName: TutorialManager, Assembly-CSharp
+        m_MethodName: nextTutorialPage
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4116,7 +4128,7 @@ MonoBehaviour:
   - {fileID: 2097860290}
   - {fileID: 36624259}
   - {fileID: 1314209507}
-  TutorialButton: {fileID: 36624259}
+  TutorialButton: {fileID: 0}
   creditsPanel: {fileID: 458914319}
   CreditsOverlay: {fileID: 458914322}
   CreditsGroup:
@@ -4131,7 +4143,7 @@ MonoBehaviour:
   nextButton: {fileID: 1098830475}
   previousButton: {fileID: 869895484}
   openTarget: {fileID: 140718785}
-  closeTarget: {fileID: 1244219746}
+  closedTarget: {fileID: 1244219746}
   homepageOverlay: {fileID: 1152781076}
   closeButtons:
   - {fileID: 1314209504}
@@ -4451,7 +4463,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 846905004}
         m_TargetAssemblyTypeName: HomepageDOTween, Assembly-CSharp
-        m_MethodName: PrevCreditPage
+        m_MethodName: prevCreditPage
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5156,6 +5168,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 959513450}
+  - component: {fileID: 959513451}
   m_Layer: 0
   m_Name: TutorialManager
   m_TagString: Untagged
@@ -5178,6 +5191,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &959513451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 959513449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e59058c4dc51ec43b859d11d030cccf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialManager
+  tutorialPanel: {fileID: 1399872013}
+  openTarget: {fileID: 140718785}
+  closedTarget: {fileID: 1244219746}
+  TutorialOverlay: {fileID: 1399872014}
+  TutorialGroup:
+  - {fileID: 705950278}
+  - {fileID: 1108218053}
+  - {fileID: 2061068311}
+  - {fileID: 1889932128}
+  TutorialPages:
+  - {fileID: 1108218053}
+  - {fileID: 571737536}
+  - {fileID: 1696992177}
+  - {fileID: 1740056622}
+  - {fileID: 344547644}
+  - {fileID: 369680351}
+  - {fileID: 868330383}
+  nextButton: {fileID: 711295099}
+  previousButton: {fileID: 1903572797}
+  closeButton: {fileID: 1889932129}
+  duration: 0.4
 --- !u!1 &985456622
 GameObject:
   m_ObjectHideFlags: 0
@@ -6260,7 +6306,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 846905004}
         m_TargetAssemblyTypeName: HomepageDOTween, Assembly-CSharp
-        m_MethodName: NextCreditPage
+        m_MethodName: nextCreditPage
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -9740,9 +9786,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 846905004}
-        m_TargetAssemblyTypeName: HomepageDOTween, Assembly-CSharp
-        m_MethodName: closeCreditsPanel
+      - m_Target: {fileID: 959513451}
+        m_TargetAssemblyTypeName: TutorialManager, Assembly-CSharp
+        m_MethodName: closeTutorialPanel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -9872,9 +9918,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 846905004}
-        m_TargetAssemblyTypeName: HomepageDOTween, Assembly-CSharp
-        m_MethodName: PrevCreditPage
+      - m_Target: {fileID: 959513451}
+        m_TargetAssemblyTypeName: TutorialManager, Assembly-CSharp
+        m_MethodName: prevTutorialPage
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -10676,10 +10722,10 @@ SceneRoots:
   m_Roots:
   - {fileID: 1450138895}
   - {fileID: 1954491231}
+  - {fileID: 545307360}
   - {fileID: 846905005}
-  - {fileID: 1244219746}
   - {fileID: 959513450}
   - {fileID: 114112060}
   - {fileID: 774939877}
-  - {fileID: 545307360}
   - {fileID: 140718785}
+  - {fileID: 1244219746}
