@@ -17,11 +17,12 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private Button previousButton;
     [SerializeField] private Button closeButton;
 
-    [SerializeField] private float duration = 0.2f;
+    [SerializeField] private float duration = 0.4f;
 
     private Sequence currentTween;
 
     private int currentPage = 0;
+    private bool isPageTurning = false;
     private bool isTutorialOpen = false;
 
     private void Awake()
@@ -66,6 +67,7 @@ public class TutorialManager : MonoBehaviour
     public void openTutorialPanel()
     {
         isTutorialOpen = true;
+        isPageTurning = false;
 
         currentTween?.Kill();
 
@@ -90,11 +92,13 @@ public class TutorialManager : MonoBehaviour
         {
             currentTween.Append(TutorialGroup[i].DOFade(1f, duration));
         }
+
+        updateTutorialButtons();
     }
 
     public void nextTutorialPage()
     {
-        if (currentPage >= TutorialPages.Length - 1)
+        if (isPageTurning || currentPage >= TutorialPages.Length - 1)
         {
             return;
         }
@@ -104,7 +108,7 @@ public class TutorialManager : MonoBehaviour
 
     public void prevTutorialPage()
     {
-        if (currentPage <= 0)
+        if (isPageTurning || currentPage <= 0)
         {
             return;
         }
@@ -114,10 +118,20 @@ public class TutorialManager : MonoBehaviour
 
     private void changeTutorialPages(int newPage)
     {
+        if (isPageTurning || !isTutorialOpen)
+        {
+            return;
+        }
+
+        isPageTurning = true;
+
         currentTween?.Kill();
 
         int oldPage = currentPage;
         currentPage = newPage;
+
+        nextButton.interactable = false;
+        previousButton.interactable = false;
 
         TutorialPages[oldPage].blocksRaycasts = false;
         TutorialPages[oldPage].interactable = false;
@@ -131,7 +145,12 @@ public class TutorialManager : MonoBehaviour
         currentTween.Append(TutorialPages[oldPage].DOFade(0f, duration));
         currentTween.Join(TutorialPages[currentPage].DOFade(1f, duration));
 
-        updateTutorialButtons();
+        currentTween.OnComplete(() =>
+        {
+            isPageTurning = false;
+
+            updateTutorialButtons();
+        });
     }
 
     private void updateTutorialButtons()
@@ -141,9 +160,33 @@ public class TutorialManager : MonoBehaviour
         nextButton.interactable = currentPage < TutorialPages.Length - 1;
     }
 
+    private void resetTutorialPages()
+    {
+        currentTween?.Kill();
+
+        currentPage = 0;
+        isPageTurning = false;
+
+        for (int i = 0; i < TutorialPages.Length; i++)
+        {
+            TutorialPages[i].alpha = 0f;
+            TutorialPages[i].interactable = false;
+            TutorialPages[i].blocksRaycasts = false;
+        }
+
+        if (TutorialPages.Length > 0)
+        {
+            TutorialPages[0].interactable = true;
+            TutorialPages[0].blocksRaycasts = true;
+        }
+
+        updateTutorialButtons();
+    }
+
     public void closeTutorialPanel()
     {
         isTutorialOpen = false;
+        isPageTurning = false;
 
         currentTween?.Kill();
 
@@ -170,6 +213,8 @@ public class TutorialManager : MonoBehaviour
         {
             TutorialOverlay.blocksRaycasts = false;
             TutorialOverlay.interactable = false;
+
+            resetTutorialPages();
         });
     }
 }

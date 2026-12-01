@@ -8,7 +8,6 @@ public class HomepageDOTween : MonoBehaviour
     [SerializeField] private RectTransform settingsPanel;
     [SerializeField] private CanvasGroup SettingsOverlay;
     [SerializeField] private CanvasGroup[] SettingsGroup;
-    [SerializeField] private CanvasGroup TutorialButton;
 
     [Header("Credits Panel")]
     [SerializeField] private RectTransform creditsPanel;
@@ -20,6 +19,7 @@ public class HomepageDOTween : MonoBehaviour
     [SerializeField] private Button previousButton;
 
     private int currentPage = 0;
+    private bool isPageTurning = false;
 
     [Header("General Components")]
     [SerializeField] private RectTransform openTarget;
@@ -28,8 +28,7 @@ public class HomepageDOTween : MonoBehaviour
     [SerializeField] private Button[] closeButtons;
 
     [Header("Animation Settings")]
-    [SerializeField] private float duration = 0.2f;
-    [SerializeField] private float stagger = 0.08f;
+    [SerializeField] private float duration = 0.4f;
 
     private Sequence currentTween;
 
@@ -168,6 +167,7 @@ public class HomepageDOTween : MonoBehaviour
     public void openCreditsPanel()
     {
         isCreditsOpen = true;
+        isPageTurning = false;
 
         currentTween?.Kill();
 
@@ -200,11 +200,13 @@ public class HomepageDOTween : MonoBehaviour
         {
             currentTween.Append(CreditsGroup[i].DOFade(1f, duration));
         }
+
+        updateCreditsButtons();
     }
 
     public void nextCreditPage()
     {
-        if (currentPage >= CreditsPages.Length - 1)
+        if (isPageTurning || currentPage >= CreditsPages.Length - 1)
         {
             return;
         }
@@ -214,7 +216,7 @@ public class HomepageDOTween : MonoBehaviour
 
     public void prevCreditPage()
     {
-        if (currentPage <= 0)
+        if (isPageTurning || currentPage <= 0)
         {
             return;
         }
@@ -224,10 +226,20 @@ public class HomepageDOTween : MonoBehaviour
 
     private void changeCreditPages(int newPage)
     {
+        if (isPageTurning || !isCreditsOpen)
+        {
+            return;
+        }
+
+        isPageTurning = true;
+
         currentTween?.Kill();
 
         int oldPage = currentPage;
         currentPage = newPage;
+
+        nextButton.interactable = false;
+        previousButton.interactable = false;
 
         CreditsPages[oldPage].blocksRaycasts = false;
         CreditsPages[oldPage].interactable = false;
@@ -241,7 +253,12 @@ public class HomepageDOTween : MonoBehaviour
         currentTween.Append(CreditsPages[oldPage].DOFade(0f, duration));
         currentTween.Join(CreditsPages[currentPage].DOFade(1f, duration));
 
-        updateCreditsButtons();
+        currentTween.OnComplete(() =>
+        {
+            isPageTurning = false;
+
+            updateCreditsButtons();
+        });
     }
 
     private void updateCreditsButtons()
@@ -251,9 +268,33 @@ public class HomepageDOTween : MonoBehaviour
         nextButton.interactable = currentPage < CreditsPages.Length - 1;
     }
 
+    private void resetCreditsPages()
+    {
+        currentTween?.Kill();
+
+        currentPage = 0;
+        isPageTurning = false;
+
+        for (int i = 0; i < CreditsPages.Length; i++)
+        {
+            CreditsPages[i].alpha = 0f;
+            CreditsPages[i].interactable = false;
+            CreditsPages[i].blocksRaycasts = false;
+        }
+
+        if (CreditsPages.Length > 0)
+        {
+            CreditsPages[0].interactable = true;
+            CreditsPages[0].blocksRaycasts = true;
+        }
+
+        updateCreditsButtons();
+    }
+
     public void closeCreditsPanel()
     {
         isCreditsOpen = false;
+        isPageTurning = false;
 
         currentTween?.Kill();
 
@@ -288,6 +329,8 @@ public class HomepageDOTween : MonoBehaviour
 
             homepageOverlay.blocksRaycasts = false;
             homepageOverlay.interactable = false;
+
+            resetCreditsPages();
         });
     }
 
